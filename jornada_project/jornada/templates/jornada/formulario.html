@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora de Jornada</title>
+    <link rel="stylesheet" href="{% static 'jornada/estilos.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Jornada Laboral</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Calcular</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">{{ resultado }}</div>
+        {% endif %}
+        {% if extras %}
+            <div class="extras">{{ extras }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
